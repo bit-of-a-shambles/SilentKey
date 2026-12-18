@@ -1,0 +1,29 @@
+# Restored by Tools/bootstrap.sh
+/Vendor/
+/.ort.*/
+/.build/
+/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+__pycache__/
+# Local research inputs and personal data
+*.onnx
+*.npy
+*.bin
+*.mp4
+*.mov
+tokens.json
+phrases.json
+/evaluation/
+*.nupkg
+*.zip
+readings.log
+.llama.*/
+*.gguf
+*.jsonl
+*.parquet
+*.log
+*.pyc
+.suite.*/
