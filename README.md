@@ -1,8 +1,10 @@
 # SilentKey
 
+[![Apple build and portable tests](https://github.com/bit-of-a-shambles/SilentKey/actions/workflows/apple.yml/badge.svg?branch=master)](https://github.com/bit-of-a-shambles/SilentKey/actions/workflows/apple.yml)
+
 Camera-only silent dictation for Apple silicon Macs and iPhones. Mouth a short sentence, review the reading and copy the result. SilentKey has no microphone path, account or transcription server.
 
-**Experimental source release 0.2.0.** The shared engine has run on Linux. The Apple apps still need an Xcode build and hands-on testing. On 20 pre-cropped benchmark clips the original reading had a 36.4% word error rate. In an exploratory follow-up, Qwen with limited edits made one fewer error (35.6%). The app leaves suggestions for you to choose. Camera performance and silent articulation may differ significantly. See [the test report](VALIDATION.md).
+**Experimental source release 0.2.0.** The shared tests pass on Linux and macOS. [Both apps built successfully](https://github.com/bit-of-a-shambles/SilentKey/actions/runs/50323437129) in unsigned Release mode with Xcode 16.4. Live camera recognition, signing and system integration still need device testing. On 20 pre-cropped benchmark clips the original reading had a 36.4% word error rate. In an exploratory follow-up, Qwen with limited edits made one fewer error (35.6%). The app leaves suggestions for you to choose. Camera performance and silent articulation may differ significantly. See [the test report](VALIDATION.md).
 
 ## Choose a mode
 
@@ -17,9 +19,11 @@ The original code is [MIT licensed](LICENSE). The English weights have [separate
 
 Use **Xcode 16.2 or later** on an Apple silicon Mac. The project includes shared schemes, application icons, a camera purpose string and a privacy manifest. No package manager is required.
 
-From the extracted project folder, prepare the two verified runtime dependencies and run the portable suite. The first run needs an internet connection, Python 3 and the Xcode command line tools. This step does not fetch any model weights.
+Clone the project, restore its verified dependencies and run the portable suite. If you already have a copy open in Codex, run the last line from its root folder. The first run needs an internet connection, Python 3 and the Xcode command line tools. This step does not fetch any model weights.
 
 ```sh
+git clone https://github.com/bit-of-a-shambles/SilentKey.git
+cd SilentKey
 bash Tools/test.sh && open SilentKey.xcodeproj
 ```
 

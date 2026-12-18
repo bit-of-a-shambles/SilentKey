@@ -11,7 +11,7 @@ With Swift 6.0.3 in Swift 5 mode, llama.cpp b6500, Qwen2.5 1.5B Instruct Q4_K_M 
 * The ranking tests exercised ties, invalid scores, prompt sanitisation, bounded context, repeated calls and reordering candidates. The models were loaded locally and independently of the reference transcripts.
 * Both Apple branches passed a Swift syntax parse. The project and privacy manifest passed property list checks.
 
-A separate Linux simulation with mock camera, recogniser and clipboard services checked the draft, manual selection, cancellation and shortcut isolation. Native Apple builds, device camera, permissions, shortcut and insertion behaviour still need hardware testing. The GitHub Actions workflow builds both Apple targets without signing when run on a Mac runner. It was not run as part of this validation.
+A separate Linux simulation with mock camera, recogniser and clipboard services checked the draft, manual selection, cancellation and shortcut isolation. The [GitHub Actions run on the Mac runner](https://github.com/bit-of-a-shambles/SilentKey/actions/runs/50323437129) then restored both runtimes, passed the portable suite and built both `SilentKey-Mac` and `SilentKey-iOS` with Xcode 16.4. Both were Release builds with code signing disabled. The research models and clips were excluded from CI. Camera tracking, permissions, shortcuts, insertion and installed app behaviour still need hardware testing.
 
 ## Small English benchmark
 
