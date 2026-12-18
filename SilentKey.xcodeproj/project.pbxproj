@@ -217,6 +217,9 @@
 		4BB77349B8650BECFC74DD12 = {
 			isa = PBXBuildFile;
 			fileRef = DAC29514666C44350406FF3D;
+			settings = {
+				COMPILER_FLAGS = "-fno-modules";
+			};
 		};
 		02FCE08C046299ADBA2F75D9 = {
 			isa = PBXBuildFile;
@@ -424,6 +427,9 @@
 		DF0CDE2E479E21C4C32C5F3E = {
 			isa = PBXBuildFile;
 			fileRef = DAC29514666C44350406FF3D;
+			settings = {
+				COMPILER_FLAGS = "-fno-modules";
+			};
 		};
 		2B9943E6B513B835403B29AC = {
 			isa = PBXBuildFile;

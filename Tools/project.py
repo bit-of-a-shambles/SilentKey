@@ -110,6 +110,10 @@ for platform in ["Mac", "iOS"]:
         for path in paths:
             flags = ["CodeSignOnCopy", "RemoveHeadersOnCopy"] if path == llama else ["CodeSignOnCopy"]
             attributes = {"settings": {"ATTRIBUTES": flags}} if kind == "CopyFiles" else {}
+            # b6500's module map omits ggml-opt.h. Compile just the llama
+            # bridge with textual headers, as the standalone test runner does.
+            if kind == "Sources" and path == "Core/Context.c":
+                attributes = {"settings": {"COMPILER_FLAGS": "-fno-modules"}}
             files.append(obj(name + kind + path, "PBXBuildFile", fileRef=refs[path], **attributes))
         return obj(name + kind, "PBX" + kind + "BuildPhase", buildActionMask=2147483647,
                    files=files, runOnlyForDeploymentPostprocessing=0, **opts)
